@@ -20,24 +20,24 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   const capacityPercent = Math.min(100, Math.round((registered / event.capacity) * 100));
 
   return (
-    <div className="group bg-white border border-neutral-200 rounded-lg overflow-hidden flex flex-col hover:border-black transition-all duration-300">
+    <div className="group bg-white border border-neutral-200 overflow-hidden flex flex-col hover:border-black transition-all duration-300">
       {/* Event Image */}
       <div className="relative aspect-[16/10] w-full bg-neutral-100 overflow-hidden border-b border-neutral-100">
         <img
           src={event.coverImage || 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1200'}
           alt={event.title}
-          className="w-full h-full object-cover grayscale contrast-105 group-hover:scale-[1.03] transition-transform duration-500"
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
         />
         {/* Category Tag */}
         <div className="absolute top-4 left-4">
-          <span className="bg-white/95 backdrop-blur-sm text-black border border-neutral-200 px-3 py-1 rounded text-[11px] font-mono uppercase tracking-wider font-semibold shadow-xs">
+          <span className="bg-white/95 backdrop-blur-sm text-black border border-neutral-200 px-3 py-1 text-[11px] font-mono uppercase tracking-wider font-semibold shadow-xs">
             {event.category}
           </span>
         </div>
         {/* Status Tag if not published */}
         {event.status !== 'PUBLISHED' && (
           <div className="absolute top-4 right-4">
-            <span className="bg-black text-white px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-wider font-bold">
+            <span className="bg-black text-white px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold">
               {event.status}
             </span>
           </div>

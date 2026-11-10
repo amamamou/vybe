@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-white border-t border-neutral-200 mt-auto transition-colors">
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="max-w-[1440px] mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           {/* Brand Info */}
           <div className="space-y-4 md:col-span-1">

@@ -202,12 +202,12 @@ export default function EventDetailsPage() {
               </h1>
             </div>
 
-            {/* High-res monochrome photograph */}
+            {/* Full-color photograph */}
             <div className="aspect-[16/9] w-full bg-neutral-100 rounded-xl overflow-hidden border border-neutral-200">
               <img
                 src={event.coverImage || 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1200'}
                 alt={event.title}
-                className="w-full h-full object-cover grayscale contrast-105"
+                className="w-full h-full object-cover"
               />
             </div>
 
@@ -242,7 +242,7 @@ export default function EventDetailsPage() {
 
           {/* Right Col: Booking Card & Specifications */}
           <div className="space-y-8">
-            <div className="border border-neutral-300 rounded-xl p-8 bg-white space-y-8 sticky top-28">
+            <div className="border border-neutral-300 rounded-xl p-8 bg-white space-y-8 sticky top-40">
               <div className="space-y-1">
                 <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
                   Admission Fee

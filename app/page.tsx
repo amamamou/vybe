@@ -5,14 +5,43 @@ import Link from 'next/link';
 import { EventItem } from '../lib/types';
 import { api } from '../lib/api';
 import { EventCard } from '../components/EventCard';
-import { ArrowRight, ArrowUpRight, ShieldCheck, Compass, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+
+const FALLBACK_IMAGE =
+  'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1400';
+
+const tenets = [
+  {
+    title: 'Integrity',
+    statement: '100% Verified',
+    copy: 'Every organizer identity and venue specification is audited prior to publication.',
+  },
+  {
+    title: 'Selectivity',
+    statement: 'Atomic Limits',
+    copy: 'Real-time transactional seat allocation guarantees intimate attendance with zero overbooking.',
+  },
+  {
+    title: 'Aesthetics',
+    statement: 'Monochrome',
+    copy: 'Free from commercial clutter, gradient distraction, and aggressive promotional noise.',
+  },
+];
 
 export default function HomePage() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [activeCategory, setActiveCategory] = useState<string>('All');
 
-  const categories = ['All', 'Technology', 'Business', 'Sports', 'Food & Culinary', 'Art & Culture', 'Music'];
+  const categories = [
+    'All',
+    'Technology',
+    'Business',
+    'Sports',
+    'Food & Culinary',
+    'Art & Culture',
+    'Music',
+  ];
 
   useEffect(() => {
     const fetchEvents = async () => {
@@ -33,100 +62,79 @@ export default function HomePage() {
     fetchEvents();
   }, [activeCategory]);
 
+  const featuredEvent = events[0];
+  const featuredHref = featuredEvent ? `/events/${featuredEvent.id}` : '/events';
+  const featuredImage = featuredEvent?.coverImage || FALLBACK_IMAGE;
+
   return (
     <div className="bg-white flex flex-col w-full">
-      {/* 1. Hero Section: Editorial Apple/Linear Inspired */}
-      <section className="border-b border-neutral-200 py-24 sm:py-32 px-6">
-        <div className="max-w-5xl mx-auto text-center space-y-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-200 text-xs font-mono tracking-widest text-neutral-600 uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-black"></span>
-            VYBE Editorial Edition 2026
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-black tracking-tight leading-[1.08] max-w-4xl mx-auto uppercase">
-            Experiences Curated With Restraint.
-          </h1>
-
-          <p className="text-base sm:text-xl text-neutral-500 max-w-2xl mx-auto font-normal leading-relaxed">
-            Discover premier summits, design masterclasses, and executive assemblies. Strict capacity limits. Verified organizers. Pure signal.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Link
-              href="/events"
-              className="w-full sm:w-auto h-12 px-8 inline-flex items-center justify-center gap-2 text-sm font-semibold bg-black text-white rounded-md hover:bg-neutral-800 transition-colors"
-            >
-              Explore Calendar
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/organizer"
-              className="w-full sm:w-auto h-12 px-8 inline-flex items-center justify-center gap-2 text-sm font-semibold border border-neutral-300 text-black rounded-md hover:border-black transition-colors"
-            >
-              Host an Experience
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
+      {/* 1. Full-bleed hero photograph */}
+      <section className="border-b border-neutral-200">
+        <h1 className="sr-only">VYBE — Discover and host curated experiences</h1>
+        <Link
+          href={featuredHref}
+          className="group relative block h-[55vh] min-h-[340px] sm:h-[62vh] lg:h-[calc(100vh-150px)] overflow-hidden bg-neutral-100"
+          aria-label={featuredEvent ? `View ${featuredEvent.title}` : 'View the VYBE calendar'}
+        >
+          <img
+            src={featuredImage}
+            alt={featuredEvent?.title || 'Featured VYBE experience'}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+          />
+          <span className="absolute left-6 top-6 bg-white/95 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-black">
+            Featured / 01
+          </span>
+          <span className="absolute right-6 top-6 bg-black px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white">
+            {featuredEvent?.category || 'Calendar'}
+          </span>
+        </Link>
       </section>
 
-      {/* 2. Platform Tenets / Metrics */}
+      {/* 2. Editorial tenets */}
       <section className="border-b border-neutral-200 bg-white">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200">
-          <div className="p-8 sm:p-12 space-y-2">
-            <div className="flex items-center gap-2 font-mono text-xs text-neutral-400 uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4 text-black" />
-              Integrity
-            </div>
-            <p className="text-2xl font-bold text-black font-mono">100% Verified</p>
-            <p className="text-xs text-neutral-500 leading-relaxed">
-              Every organizer identity and venue specification is audited prior to publication.
-            </p>
-          </div>
-
-          <div className="p-8 sm:p-12 space-y-2">
-            <div className="flex items-center gap-2 font-mono text-xs text-neutral-400 uppercase tracking-wider">
-              <Compass className="w-4 h-4 text-black" />
-              Selectivity
-            </div>
-            <p className="text-2xl font-bold text-black font-mono">Atomic Limits</p>
-            <p className="text-xs text-neutral-500 leading-relaxed">
-              Real-time transactional seat allocation guarantees intimate attendance with zero overbooking.
-            </p>
-          </div>
-
-          <div className="p-8 sm:p-12 space-y-2">
-            <div className="flex items-center gap-2 font-mono text-xs text-neutral-400 uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-black" />
-              Aesthetics
-            </div>
-            <p className="text-2xl font-bold text-black font-mono">Monochrome</p>
-            <p className="text-xs text-neutral-500 leading-relaxed">
-              Free from commercial clutter, gradient distraction, and aggressive promotional noise.
-            </p>
+        <div className="max-w-[1440px] mx-auto px-6">
+          <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-neutral-200">
+            {tenets.map((tenet, index) => (
+              <div
+                key={tenet.title}
+                className={`py-9 md:py-12 ${
+                  index === 0 ? 'md:pr-10' : index === 1 ? 'md:px-10' : 'md:pl-10'
+                }`}
+              >
+                <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-neutral-400">
+                  {String(index + 1).padStart(2, '0')} / {tenet.title}
+                </span>
+                <p className="mt-5 text-2xl font-bold uppercase tracking-tight text-black">
+                  {tenet.statement}
+                </p>
+                <p className="mt-3 max-w-xs text-xs leading-relaxed text-neutral-500">
+                  {tenet.copy}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. Featured Events & Category Filter */}
-      <section className="py-20 px-6 max-w-7xl mx-auto w-full space-y-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-neutral-200 pb-8">
-          <div className="space-y-2">
-            <span className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
-              Selected Calendar
+      {/* 3. Selected calendar */}
+      <section className="py-16 sm:py-20 px-6 max-w-[1440px] mx-auto w-full space-y-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-neutral-200 pb-6">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-neutral-400">
+              02 / Selected Calendar
             </span>
-            <h2 className="text-3xl font-extrabold text-black tracking-tight uppercase">
+            <h2 className="mt-3 text-3xl sm:text-4xl font-black uppercase tracking-[-0.04em] text-black">
               Current Assemblage
             </h2>
           </div>
 
-          {/* Category Chips */}
+          {/* Category chips */}
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all ${
+                className={`px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] transition-all ${
                   activeCategory === cat
                     ? 'bg-black text-white font-semibold'
                     : 'bg-white border border-neutral-200 text-neutral-600 hover:border-black hover:text-black'
@@ -138,32 +146,43 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Event Grid */}
+        <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-neutral-400">
+          <span>
+            {loading ? 'Updating index...' : `${String(events.length).padStart(2, '0')} Entries`}
+          </span>
+          <span>Order / Chronological</span>
+        </div>
+
+        {/* Event grid */}
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div key={n} className="border border-neutral-200 rounded-lg p-6 space-y-4 animate-pulse">
-                <div className="aspect-[16/10] bg-neutral-100 rounded"></div>
-                <div className="h-4 bg-neutral-100 rounded w-1/3"></div>
-                <div className="h-6 bg-neutral-100 rounded w-3/4"></div>
-                <div className="h-4 bg-neutral-100 rounded w-1/2"></div>
+              <div
+                key={n}
+                className="border border-neutral-200 p-6 space-y-4 animate-pulse"
+              >
+                <div className="aspect-[16/10] bg-neutral-100" />
+                <div className="h-3 bg-neutral-100 w-1/3" />
+                <div className="h-5 bg-neutral-100 w-3/4" />
+                <div className="h-3 bg-neutral-100 w-1/2" />
               </div>
             ))}
           </div>
         ) : events.length === 0 ? (
-          <div className="border border-neutral-200 rounded-lg p-16 text-center space-y-4">
-            <p className="text-sm font-mono text-neutral-400 uppercase tracking-widest">
+          <div className="border border-neutral-200 p-16 text-center space-y-4">
+            <span className="block font-mono text-5xl font-bold text-neutral-200">00</span>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
               No Listings Found
             </p>
-            <h3 className="text-xl font-bold text-black">
+            <h3 className="text-xl font-bold uppercase tracking-tight text-black">
               No scheduled experiences in {activeCategory}.
             </h3>
-            <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+            <p className="mx-auto max-w-sm text-xs leading-relaxed text-neutral-500">
               Check back shortly or explore other categories in our active calendar.
             </p>
             <button
               onClick={() => setActiveCategory('All')}
-              className="px-5 py-2 text-xs font-medium border border-black text-black rounded hover:bg-neutral-50"
+              className="mt-2 px-6 py-2.5 bg-black font-mono text-[9px] uppercase tracking-[0.18em] text-white hover:bg-neutral-800 transition-colors"
             >
               Reset Filters
             </button>
@@ -176,10 +195,10 @@ export default function HomePage() {
           </div>
         )}
 
-        <div className="pt-8 text-center">
+        <div className="pt-4">
           <Link
             href="/events"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black border-b border-black pb-1 hover:text-neutral-500 hover:border-neutral-500 transition-colors"
+            className="inline-flex items-center gap-2 border-b border-black pb-1 font-mono text-[9px] uppercase tracking-[0.2em] text-black hover:text-neutral-500 hover:border-neutral-500 transition-colors"
           >
             Browse Complete Archive
             <ArrowRight className="w-3.5 h-3.5" />
@@ -187,26 +206,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Editorial Callout Banner */}
-      <section className="border-t border-neutral-200 py-24 px-6 bg-white">
-        <div className="max-w-4xl mx-auto border border-neutral-300 rounded-2xl p-10 sm:p-16 text-center space-y-6">
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-            For Organizers & Creators
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight uppercase">
-            Build Unforgettable Gatherings.
-          </h2>
-          <p className="text-sm text-neutral-500 max-w-xl mx-auto leading-relaxed">
-            From executive masterclasses to private symposiums. Take control of your attendee rosters, seat allocations, and event presentations with unmatched clarity.
-          </p>
-          <div className="pt-4">
-            <Link
-              href="/organizer"
-              className="inline-flex items-center gap-2 h-12 px-8 text-sm font-semibold bg-black text-white rounded-md hover:bg-neutral-800 transition-colors"
-            >
-              Open Studio Dashboard
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+      {/* 4. Organizer callout */}
+      <section className="bg-black text-white">
+        <div className="max-w-[1440px] mx-auto px-6 py-16 sm:py-24">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+            <div className="lg:col-span-8">
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-neutral-400">
+                03 / For Organizers &amp; Creators
+              </span>
+              <h2 className="mt-5 text-[clamp(2.25rem,7vw,4.5rem)] font-black uppercase tracking-[-0.05em] leading-[0.92]">
+                Build Unforgettable Gatherings.
+              </h2>
+            </div>
+            <div className="lg:col-span-4 space-y-6">
+              <p className="max-w-md text-sm leading-relaxed text-neutral-400">
+                From executive masterclasses to private symposiums. Take control of your attendee
+                rosters, seat allocations, and event presentations with unmatched clarity.
+              </p>
+              <Link
+                href="/organizer"
+                className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 bg-white px-7 font-mono text-[10px] uppercase tracking-[0.18em] text-black hover:bg-neutral-200 transition-colors"
+              >
+                Open Studio Dashboard
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
