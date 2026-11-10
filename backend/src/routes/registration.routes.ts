@@ -4,6 +4,7 @@ import {
   getMyRegistrations,
   cancelRegistration,
   getEventRegistrations,
+  deleteRegistration,
 } from '../controllers/registration.controller.js';
 import { authenticate, requireRole } from '../middleware/auth.js';
 
@@ -13,6 +14,7 @@ const router = Router();
 router.post('/', authenticate, registerForEvent);
 router.get('/my', authenticate, getMyRegistrations);
 router.patch('/:id/cancel', authenticate, cancelRegistration);
+router.delete('/:id', authenticate, deleteRegistration);
 
 // Organizer route to inspect attendee list
 router.get('/event/:eventId', authenticate, requireRole(['ORGANIZER', 'ADMIN']), getEventRegistrations);

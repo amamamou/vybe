@@ -2,21 +2,32 @@
   "name": "vybe",
   "version": "1.0.0",
   "private": true,
-  "description": "VYBE — Event Discovery and Management Platform",
+  "description": "VYBE — Premium Event Discovery and Management Platform",
   "scripts": {
-    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"cyan,magenta\" \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"gray,white\" \"npm --prefix backend run dev\" \"next dev\"",
     "dev:backend": "npm --prefix backend run dev",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "dev:frontend": "next dev",
+    "build": "npm --prefix backend run build && next build",
     "build:backend": "npm --prefix backend run build",
-    "build:frontend": "npm --prefix frontend run build",
-    "start": "npm --prefix backend run start",
+    "build:frontend": "next build",
+    "start": "next start",
     "seed": "npm --prefix backend run prisma:seed",
     "prisma:migrate": "npm --prefix backend run prisma:migrate",
     "prisma:generate": "npm --prefix backend run prisma:generate",
     "prisma:studio": "npm --prefix backend prisma studio"
   },
+  "dependencies": {
+    "lucide-react": "^1.70.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.1.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
   }
 }

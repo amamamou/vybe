@@ -222,3 +222,31 @@ export const getEventRegistrations = async (req: Request, res: Response, next: N
     next(err);
   }
 };
+
+export const deleteRegistration = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    if (!req.user) {
+      throw new AppError('Unauthorized', 401);
+    }
+
+    const { id } = req.params;
+
+    const registration = await prisma.registration.findUnique({ where: { id } });
+    if (!registration) {
+      throw new AppError('Registration not found', 404);
+    }
+
+    if (registration.userId !== req.user.userId && req.user.role !== 'ADMIN') {
+      throw new AppError('Forbidden: Access denied', 403);
+    }
+
+    await prisma.registration.delete({ where: { id } });
+
+    res.status(200).json({
+      success: true,
+      message: 'Registration permanently deleted successfully',
+    });
+  } catch (err) {
+    next(err);
+  }
+};

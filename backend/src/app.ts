@@ -6,6 +6,7 @@ import rateLimit from 'express-rate-limit';
 import authRoutes from './routes/auth.routes.js';
 import eventRoutes from './routes/event.routes.js';
 import registrationRoutes from './routes/registration.routes.js';
+import userRoutes from './routes/user.routes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 const app: Application = express();
@@ -63,6 +64,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
 
 // Mount modular API routes
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/registrations', registrationRoutes);
 
