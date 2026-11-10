@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ORGANIZER
+  ADMIN
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
+
+enum RegistrationStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String         @id @default(uuid())
+  fullName     String
+  email        String         @unique
+  passwordHash String
+  role         Role           @default(USER)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  events        Event[]        @relation("OrganizerEvents")
+  registrations Registration[]
+
+  @@map("users")
+}
+
+model Event {
+  id          String         @id @default(uuid())
+  organizerId String
+  organizer   User           @relation("OrganizerEvents", fields: [organizerId], references: [id], onDelete: Cascade)
+  title       String
+  description String         @db.Text
+  category    String
+  location    String
+  eventDate   DateTime
+  startTime   String
+  endTime     String
+  price       Float          @default(0.0)
+  capacity    Int
+  coverImage  String?
+  status      EventStatus    @default(PUBLISHED)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  registrations Registration[]
+
+  @@index([category])
+  @@index([eventDate])
+  @@index([location])
+  @@index([organizerId])
+  @@map("events")
+}
+
+model Registration {
+  id               String             @id @default(uuid())
+  userId           String
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eventId          String
+  event            Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registrationDate DateTime           @default(now())
+  status           RegistrationStatus @default(CONFIRMED)
+
+  @@unique([userId, eventId])
+  @@index([userId])
+  @@index([eventId])
+  @@map("registrations")
+}
