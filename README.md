@@ -20,6 +20,52 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Demo Data (Development Only)
+
+> **Development and classroom demo use only.** These credentials and demo records must never be used in production.
+
+The Prisma seed creates a populated VYBE dataset:
+
+- 2 administrators, 10 organizers, and 30 attendees.
+- 20 realistic events across Music, Technology, Business, Sports, Art & Culture, and Food & Culinary.
+- 16 published upcoming events, 2 completed events, 1 draft, and 1 cancelled event.
+- 338 registrations (320 confirmed, 18 cancelled) with no capacity overbooking.
+- Unique, verified Unsplash cover images for every event.
+
+The seed is **idempotent and non-destructive**. It upserts demo records by stable keys, never calls `deleteMany`, and never overwrites an existing account's name, role, or password. Running it repeatedly creates no duplicate users, events, or registrations; demo event details and dates are refreshed in place.
+
+All newly created demo accounts use the password `Password123!`, hashed with bcrypt before storage.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator | `admin@vybe.com` | `Password123!` |
+| Administrator | `ops@vybe.com` | `Password123!` |
+| Organizer | `sarah.organizer@vybe.com` | `Password123!` |
+| Organizer | `priya.organizer@vybe.com` | `Password123!` |
+| Attendee | `alex@example.com` | `Password123!` |
+| Attendee | `maya.patel@example.com` | `Password123!` |
+
+The remaining demo organizers use `<first>.organizer@vybe.com`. Most remaining attendees use `<first>.<last>@example.com`; the legacy demo accounts `emily@example.com` and `liam@example.com` use the shorter form. Every account created by the seed shares the demo password above.
+
+### Seed against Docker Compose
+
+The Compose `db` service is only reachable inside the Compose network. Run the seed **inside the backend container** so Prisma uses the container's `DATABASE_URL` (`db:5432`) rather than a host-local PostgreSQL instance:
+
+```bash
+docker compose cp backend/prisma/seed.ts backend:/app/prisma/seed.ts
+docker compose exec backend npm run prisma:seed
+```
+
+If you rebuild the backend image, the copy step is unnecessary because `backend/prisma/seed.ts` is included in the image:
+
+```bash
+docker compose build backend
+docker compose up -d backend
+docker compose exec backend npm run prisma:seed
+```
+
+Do not run the seed from the host expecting it to reach the Docker database: the Compose `db` service does not publish port 5432. Use `docker compose exec` as shown above.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -12,7 +12,7 @@ async function startServer() {
     await prisma.$connect();
     console.log('✅ PostgreSQL database connected successfully via Prisma');
 
-    const server = app.listen(PORT, () => {
+    const server = app.listen(Number(PORT), '0.0.0.0', () => {
       console.log(`🚀 VYBE Backend API is running on http://localhost:${PORT}`);
       console.log(`📡 Health check available at http://localhost:${PORT}/api/health`);
     });
